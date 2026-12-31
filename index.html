@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcf8f4"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>一点色彩 · 找到你的四季配色</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0e7e1;color:#452632;font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif}main{max-width:640px;margin:auto;background:#fcf8f4;min-height:100vh;padding:0 6% 36px;padding-inline:min(6vw,34px)}nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{padding:19px 0 15px;border-bottom:1px solid #e8dcd5}nav strong{letter-spacing:2px;font: bold 20px Georgia,serif}nav i{display:inline-block;width:18px;height:18px;vertical-align:-2px;background:conic-gradient(#b22b50,#e9996e,#c17841,#ac89ad,#b22b50);border-radius:50%;margin-right:8px}small,footer{font-size:13px;color:#795e64}footer{text-align:center;margin-top:26px}h1,h2,h3,p{margin:0}h1,h2{font-family:"Songti SC",STSong,serif;font-weight:600;line-height:1.28}h1{font-size:clamp(29px,8.4vw,48px);letter-spacing:1px}h2{font-size:clamp(23px,6.3vw,32px);margin:18px 0 7px}h3{font-size:17px;margin:22px 0 7px}p{font-size:15px;color:#735963;margin:9px 0 17px}.en{font:italic 14px Georgia;letter-spacing:2px;color:#9a573d;margin:24px 0 9px}.hero{position:relative;margin:18px 0 24px}.hero img{width:100%;display:block;aspect-ratio:1.93;object-fit:cover;border-radius:48% 48% 8px 8px/45% 45% 8px 8px;background:#efd4c8}.stripe{display:flex;overflow:hidden;border-radius:5px}.hero .stripe{position:absolute;bottom:-8px;left:13%;width:74%;border:4px solid #fcf8f4;height:31px}.stripe i{flex:1}button,a,.pick{font:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}button{border:none;background:none;padding:8px 0}button:disabled{opacity:.4}.cta,.pick{display:block;width:100%;background:#72263f;color:#fffaf4;padding:14px 10px;text-align:center;border-radius:30px;font-weight:600}.ghost{border:1px solid #c8aaa8;background:transparent;color:#72263f}.center{text-align:center}.text{color:#792f47;text-decoration:underline;text-underline-offset:5px;font-size:14px;padding:12px 2px}details{border-top:1px solid #eadfd7;margin-top:16px;padding:14px 0;font-size:14px}summary{cursor:pointer}#picker{position:absolute;opacity:0;width:1px;height:1px}.pick:focus-within{outline:3px solid #c08264}#msg{color:#923442;text-align:center;font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}.sw{padding:0;background:white;border-radius:16px;overflow:hidden;border:1px solid #ecddd9}.sw canvas{display:block;width:100%;aspect-ratio:4/5}.sw span{display:block;padding:11px 0;font-size:15px}.track{background:#ecded8;height:4px;margin:8px 0 16px}.track div{background:#a34d61;height:100%}.crop{display:block;width:min(68vw,285px);margin:16px auto;border-radius:50%;touch-action:none;cursor:grab}input[type=range]{width:70%;accent-color:#72263f}.card{background:white;border:1px solid #ebded8;border-radius:18px;padding:17px;margin:15px 0}.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 8px;text-align:center;font-size:14px}.colors i{display:block;height:62px;border-radius:40px 40px 5px 5px;margin-bottom:4px}.colors small{display:block;font:12px Georgia}.look{margin-top:16px;font-size:14px}.look .stripe{height:31px;margin-top:6px}.pill{display:inline-block;padding:5px 11px;border:1px solid #ddc8be;border-radius:24px;font-size:14px;color:#793349;margin:4px 0}.alt{font-size:14px;padding:8px 12px;border-radius:20px;border:1px solid #d1b4ad}.active{background:#72263f;color:white}.report{width:100%;display:block;border-radius:12px;margin:16px 0}.tiny{font-size:13px}#app{animation:appear .2s}@keyframes appear{from{opacity:.5}}@media(max-width:370px){.sw span,.alt{font-size:13px}.alt{padding:7px}.pair{gap:7px}}
+</style></head>
+<body><main><nav><strong><i></i>一点色彩</strong><small>一点工具箱　/　03</small></nav><div id="app"></div><div id="msg" role="status"></div><footer>照片仅在本机处理 · 免费 · 无需登录</footer></main>
+<script>
+const $=s=>document.getElementById(s),app=$('app')
+const sets=[
+['明媚春','Spring','偏暖 · 清亮','杏桃粉:FFAB8C 珊瑚红:E95847 奶油白:FFEDCD 嫩叶绿:AACB58 湖水蓝:39B6AF 蜂蜜棕:BA7846','珊瑚橘、蜜桃粉','蜂蜜茶棕','浅金、香槟金','用奶油白打底，领口或耳边加一点珊瑚红。','大面积冷灰可换成暖米白。',[[0,2,5],[3,2,4],[2,5,1]]],
+['柔雾夏','Summer','偏冷 · 柔和','藕粉:D99DAF 雾蓝:91AFCA 珍珠白:F2EEF0 薰衣草:B5A2CE 鼠尾草:97B7B0 蓝灰:536C87','豆沙粉、干玫瑰','冷茶棕','柔银、珍珠','用雾蓝搭配珍珠白，再用藕粉呼应唇色。','亮橘色靠近脸时，可试试柔粉替代。',[[1,2,0],[3,5,2],[4,2,5]]],
+['醇暖秋','Autumn','偏暖 · 沉稳','陶土红:AE4934 橄榄绿:787A42 燕麦色:E4CEAD 焦糖棕:B46F37 孔雀绿:276866 巧克力:583B2C','砖红、肉桂棕','栗棕、可可棕','哑金、古铜','试试燕麦色针织衫配焦糖棕，包袋选深绿。','亮白对比太强时，试试燕麦色。',[[2,3,4],[1,2,5],[0,5,2]]],
+['凛冽冬','Winter','偏冷 · 鲜明','莓果红:B71E51 宝石蓝:2548B0 雪白:FAFAFF 松石绿:007773 深紫:603786 墨黑:1F2030','蓝调红、深莓果','自然黑、黑茶','亮银、白金色','用雪白和墨黑拉开层次，唇色或包袋选莓果红。','灰黄的米色可以换成雪白。',[[2,5,0],[1,2,5],[3,5,2]]]]
+const data=sets.map(([name,en,tag,raw,lip,hair,metal,tip,avoid,looks])=>({name,en,tag,lip,hair,metal,tip,avoid,looks,colors:raw.split(' ').map(s=>s.split(':'))}))
+const qs=[
+['杏桃粉','F4AF8A','玫瑰粉','E8A0BA',0,1],
+['雾蓝','839DBC','宝石蓝','214CCC',1,-1],
+['银灰','BEC5D1','浅金','E5C185',0,-1],
+['珊瑚红','F14B39','陶土红','B76951',1,1],
+['莓果红','B42A69','番茄红','D53D22',0,-1],
+['灰豆绿','95AE90','鲜草绿','6BBC42',1,-1],
+['奶油白','FBE7C8','冷瓷白','F1F3FC',0,1],
+['亮紫','7532B4','灰紫','967DA3',1,1]]
+let photo=null,zoom=1,dx=0,dy=0,answers=[],busy=false
+function view(html){app.innerHTML=html;$('msg').textContent='';window.scrollTo(0,0)}
+function stripe(arr){return '<div class="stripe">'+arr.map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div>'}
+function home(){
+ photo=null;answers=[];zoom=1;dx=dy=0
+ view(`<div class="en">The Seasonal Palette</div><h1>哪种颜色，更衬你？</h1><p>试 8 组颜色，选穿搭、唇色和首饰。</p><div class="hero"><img src="silk.webp" alt="春夏秋冬四季丝绸色布">${stripe(['FFAB8C','E95847','D99DAF','91AFCA','B46F37','787A42','B71E51','603786'])}</div><label class="pick"><input type="file" accept="image/*" id="picker">选一张照片，开始试色　→</label><div class="center"><button class="text" onclick="quiz()">不放照片，直接选色</button><br><small>约 1 分钟 · 可生成专属配色卡</small></div><details><summary>怎么选照片？结果是怎么算的？</summary><p>选自然光下的正脸照，尽量不用滤镜、浓妆或有色灯光。色布会围在照片周围，你可以自己比较。网页不识别人脸或肤色。</p><p>按你的 8 次选择计算冷暖和鲜明度偏好，映射到春夏秋冬配色。无照片时只反映喜好。结果供穿搭参考，分享卡不含照片。</p></details>`)
+ $('picker').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return
+ if(f.size>40000000){$('msg').textContent='请换一张 40 MB 以内的照片。';return}
+ const el=e.target,url=URL.createObjectURL(f),im=new Image()
+ $('msg').textContent='正在本机读取照片…';el.disabled=true
+ try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});if(!el.isConnected)return
+ let k=Math.min(1,1800/Math.max(im.width,im.height));photo=document.createElement('canvas');photo.width=Math.max(1,im.width*k);photo.height=Math.max(1,im.height*k);photo.getContext('2d').drawImage(im,0,0,photo.width,photo.height);crop()
+ }catch(err){if(el.isConnected){photo=null;$('msg').textContent='读取失败，请试试 JPG 或 PNG 照片。'}}finally{URL.revokeObjectURL(url);el.disabled=false;el.value=''}
+ }
+}
+function paint(c,color){
+ let g=c.getContext('2d'),w=c.width,h=c.height
+ g.fillStyle=color;g.fillRect(0,0,w,h)
+ if(!photo)return
+ let d=w===h?w:w*.84,scale=d/Math.min(photo.width,photo.height)*zoom
+ let a=photo.width*scale,b=photo.height*scale
+ dx=Math.max((1-a/d)/2,Math.min((a/d-1)/2,dx));dy=Math.max((1-b/d)/2,Math.min((b/d-1)/2,dy))
+ g.save();g.translate(w/2,h===w?h/2:h*.45);g.beginPath();g.arc(0,0,d/2,0,7);g.clip();g.drawImage(photo,-a/2+dx*d,-b/2+dy*d,a,b);g.restore()
+}
+function crop(){
+ view(`<h2>把脸移到圆框中</h2><p>拖动照片，调整大小。尽量让脸占满圆框，减少衣服和背景的干扰。</p><canvas id="crop" width="640" height="640" class="crop"></canvas><div class="line"><small>缩小</small><input id="zoom" type="range" min="1" max="5" step=".01" value="${zoom}" aria-label="照片缩放"><small>放大</small></div><br><button class="cta" onclick="quiz()">开始对比色布　→</button><div class="center"><button class="text" onclick="home()">清除照片，重新选择</button></div>`)
+ let c=$('crop'),draw=()=>paint(c,'#f7ede5'),last
+ draw();$('zoom').oninput=e=>{zoom=+e.target.value;draw()}
+ c.onpointerdown=e=>{last=e;c.setPointerCapture(e.pointerId)}
+ c.onpointermove=e=>{if(!last)return;dx+=(e.clientX-last.clientX)/c.clientWidth;dy+=(e.clientY-last.clientY)/c.clientHeight;last=e;draw()}
+ c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>last=null
+}
+function back(){if(answers.length){answers.pop();quiz()}else if(photo)crop();else home()}
+function choose(v){if(busy)return;busy=true;answers.push(v);quiz();setTimeout(()=>busy=false,280)}
+function quiz(){
+ let n=answers.length;if(n===8)return result()
+ let q=qs[n]
+ view(`<div class="line"><button onclick="back()">‹ 上一步</button><small>0${n+1}　/　08</small><button class="text" onclick="home()">重新开始</button></div><div class="track"><div style="width:${(n+1)*12.5}%"></div></div><h2>${photo?'哪一边更衬你的脸？':'你更愿意穿哪种颜色？'}</h2><p>${photo?'看哪边脸色更自然、五官更清楚。点选下方色布。':'凭直觉点选色布，结果会反映你的配色偏好。'}</p><div class="pair">${[0,1].map(i=>`<button class="sw" onclick="choose(${i?-1:1})"><canvas width="480" height="600" id="c${i}"></canvas><span>${i?'B':'A'}　${q[i*2]}</span></button>`).join('')}</div><div class="center"><button class="text" onclick="choose(0)">两边差不多</button>${photo?'　<button class="text" onclick="crop()">调整照片</button>':''}</div>`)
+ paint($('c0'),'#'+q[1]);paint($('c1'),'#'+q[3])
+}
+function result(){
+ let v=[0,0];answers.forEach((a,i)=>v[qs[i][4]]+=a*qs[i][5])
+ let scores=[v[0]+v[1],-v[0]-v[1],v[0]-v[1],v[1]-v[0]]
+ let ids=[0,1,2,3].filter(i=>scores[i]===Math.max(...scores))
+ render(ids[0],ids)
+}
+function render(i,ids){
+ let t=data[i],c=t.colors
+ view(`<div class="en">Your Palette　/　${t.en}</div><h1>${t.name} <span class="pill">${t.tag}</span></h1><p>${ids.length===4?'你的选择没有明显倾向，可以自由试试四季配色。':ids.length===2?'两种配色得分相同，都值得试试。':'根据这次选择，你更偏好这组颜色。'}${photo?'':' 本次仅按选色偏好推荐。'}</p>${ids.length>1?'<div class="line">'+ids.map(j=>`<button class="alt ${j===i?'active':''}" id="alt${j}">${data[j].name}</button>`).join('')+'</div>':''}
+ <div class="card"><div class="colors">${c.map(([name,hex])=>`<div><i style="background:#${hex}"></i>${name}<small>#${hex}</small></div>`).join('')}</div></div>
+ <h3>明天就能试的搭配</h3><p>${t.tip}${t.avoid}</p><small>从左到右 · 上衣 / 下装 / 配饰</small>
+ ${t.looks.map((look,n)=>'<div class="look">'+['通勤','周末','约会'][n]+'　'+look.map(k=>c[k][0]).join(' ＋ ')+stripe(look.map(k=>c[k][1]))+'</div>').join('')}
+ <div class="card">唇色　${t.lip}<br>发色　${t.hair}<br>首饰　${t.metal}</div>
+ <h3>我的配色卡</h3><small>不含个人照片 · 仅供穿搭灵感参考</small><img class="report" id="report" alt="可长按保存的四季配色卡"><a class="cta" id="download" download="一点色彩-${t.name}.png">下载配色卡</a><div class="center"><small>也可长按上图，查看系统保存选项</small><br><button class="text" onclick="back()">返回修改</button>　　 <button class="text" onclick="home()">清除并重测</button></div>`)
+ if(ids.length>1)ids.forEach(j=>$('alt'+j).onclick=()=>render(j,ids))
+ let canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1440
+ let g=canvas.getContext('2d')
+ function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+ function txt(s,x,y,size,bold=false){g.fillStyle='#462636';g.font=(bold?'bold ':'')+size+'px sans-serif';g.fillText(s,x,y,940)}
+ rect(0,0,1080,1440,'#fcf5ec');txt('一点色彩     /     MY PALETTE',70,102,34);txt(t.name,70,240,108,true);txt(t.en+'   /   '+t.tag,470,230,43)
+ c.forEach(([name,hex],k)=>{let x=70+k%3*320,y=305+Math.floor(k/3)*260;rect(x,y,300,172,'#'+hex);txt(name,x,y+220,34,true);txt('#'+hex,x+152,y+218,28)})
+ txt('上衣  /  下装  /  配饰',70,866,36,true)
+ t.looks.forEach((look,j)=>{txt(['通勤','周末','约会'][j],70,945+j*75,35);look.forEach((k,n)=>rect(195+n*272,900+j*75,272,53,'#'+c[k][1]))})
+ txt('唇色   '+t.lip+'       发色   '+t.hair,70,1190,38);txt('首饰   '+t.metal,70,1260,38)
+ txt('穿搭灵感参考    ·    yidian-tools.github.io/color/',70,1370,32)
+ $('download').href=$('report').src=canvas.toDataURL()
+}
+home()
+</script></body></html>
+
+
